@@ -3,13 +3,13 @@ import {
   DIFFERENTIALS,
   FAQS_B2B,
   FAQS_MENTORIA,
-  HERO_ORBIT_ITEMS,
   KLAUS_SOLUTIONS,
   SEGMENTS,
   buildWhatsAppUrl,
   type KlausSolution,
   type SegmentId,
 } from './data/klaus-data';
+import { initKlausDroneHero, type SprayMode } from './three/klaus-drone-hero';
 
 const WA_ICON_SM = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01Zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>`;
 
@@ -160,102 +160,28 @@ function initHeroQuickFinder(): void {
 }
 
 /* ==========================================================================
-   PALCO ORBITAL 60FPS NA HERO (ASSINATURA VISUAL ESTILO FF DECORARU)
+   PALCO 3D INTERATIVO PBR NA HERO (DRONE INDUSTRIAL SKYCLEAN / KLAUS)
    ========================================================================== */
-function initHeroFloatingStage(onOpenSolution: (id: string) => void): void {
-  const stage = document.getElementById('hero-orbit-stage');
-  const centerLogo = document.getElementById('hero-orbit-logo');
-  const cardsContainer = document.getElementById('hero-orbit-cards');
-  if (!stage || !centerLogo || !cardsContainer) return;
+function initHero3DStage(): void {
+  const canvas = document.getElementById('klaus-drone-canvas') as HTMLCanvasElement | null;
+  if (!canvas) return;
 
-  cardsContainer.innerHTML = HERO_ORBIT_ITEMS.map(
-    (item, idx) => `
-    <button
-      type="button"
-      class="orbit-card"
-      style="left: ${item.xPct}%; top: ${item.yPct}%; transform: translate3d(-50%, -50%, 0);"
-      data-orbit-idx="${idx}"
-      data-open-modal="${item.solutionId}"
-      aria-label="Ver detalhes de ${escapeHtml(item.label)}"
-    >
-      <img
-        src="${item.image}"
-        alt="${escapeHtml(item.label)}"
-        width="106"
-        height="84"
-        class="orbit-card__img"
-        fetchpriority="${idx < 4 ? 'high' : 'auto'}"
-      />
-      <span class="orbit-card__title">${escapeHtml(item.label)}</span>
-      <span class="orbit-card__min">${escapeHtml(item.subTag)}</span>
-    </button>
-  `,
-  ).join('');
+  const ctrl = initKlausDroneHero(canvas);
+  if (!ctrl) return;
 
-  cardsContainer.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-open-modal]');
-    if (btn?.dataset.openModal) {
-      onOpenSolution(btn.dataset.openModal);
-    }
+  const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spray-mode]'));
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = (btn.dataset.sprayMode as SprayMode) || 'foam';
+      modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      ctrl.setSprayMode(mode);
+    });
   });
 
-  const cardEls = Array.from(cardsContainer.querySelectorAll<HTMLElement>('[data-orbit-idx]'));
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  let ptrTargetX = 0;
-  let ptrTargetY = 0;
-  let ptrSmoothX = 0;
-  let ptrSmoothY = 0;
-  let isVisible = true;
-
-  stage.addEventListener(
-    'pointermove',
-    (e) => {
-      const rect = stage.getBoundingClientRect();
-      ptrTargetX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-      ptrTargetY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-    },
-    { passive: true },
-  );
-
-  stage.addEventListener(
-    'pointerleave',
-    () => {
-      ptrTargetX = 0;
-      ptrTargetY = 0;
-    },
-    { passive: true },
-  );
-
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
-      },
-      { threshold: 0.02 },
-    );
-    io.observe(stage);
-  }
-
-  function tick(nowMs: number): void {
-    if (isVisible && centerLogo) {
-      const t = nowMs * 0.001;
-      ptrSmoothX += (ptrTargetX - ptrSmoothX) * 0.08;
-      ptrSmoothY += (ptrTargetY - ptrSmoothY) * 0.08;
-
-      const logoY = Math.sin(t * 1.1) * 4;
-      centerLogo.style.transform = `translate3d(calc(-50% + ${(ptrSmoothX * 8).toFixed(1)}px), calc(-50% + ${(logoY + ptrSmoothY * 8).toFixed(1)}px), 0)`;
-
-      cardEls.forEach((el, idx) => {
-        const phase = idx * 0.85;
-        const dx = Math.cos(t * 0.8 + phase) * 4.5 - ptrSmoothX * (9 + (idx % 3) * 3);
-        const dy = Math.sin(t * 0.95 + phase) * 5.5 - ptrSmoothY * (9 + (idx % 2) * 3);
-        el.style.transform = `translate3d(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px), 0)`;
-      });
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+  const orbitBtn = document.getElementById('drone-orbit-btn');
+  orbitBtn?.addEventListener('click', () => {
+    ctrl.triggerOrbitPulse();
+  });
 }
 
 /* ==========================================================================
@@ -530,6 +456,6 @@ function initConversionForms(): void {
 hydrateStaticSections();
 initHeroQuickFinder();
 const modal = initSolutionModal();
-initHeroFloatingStage((id) => modal.openModal(id));
+initHero3DStage();
 initSolutionsCatalog((id) => modal.openModal(id));
 initConversionForms();

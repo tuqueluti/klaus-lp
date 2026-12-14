@@ -517,101 +517,170 @@ select {
   color: var(--ink-subtle);
 }
 
-/* PALCO ORBITAL 60FPS */
-.hero-orbit {
+/* PALCO 3D INTERATIVO PBR (THREE.JS R187 — DRONE SKYCLEAN / KLAUS) */
+.hero-drone-stage {
   position: relative;
   width: 100%;
-  height: 472px;
+  height: 506px;
   border-radius: var(--radius-lg);
-  background: radial-gradient(
-    closest-side,
-    rgba(11, 15, 20, 0.07) 0%,
-    rgba(244, 246, 248, 0) 100%
-  );
-  overflow: visible;
-  perspective: 920px;
-}
-
-.hero-orbit__logo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 6;
-  width: clamp(122px, 12vw, 150px);
-  aspect-ratio: 1 / 1;
-  transform: translate3d(-50%, -50%, 0);
-  display: grid;
-  place-items: center;
-  border-radius: 22px;
-  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 72% 22%, rgba(56, 189, 248, 0.16) 0%, rgba(11, 15, 20, 0) 58%),
+    radial-gradient(85% 75% at 24% 84%, rgba(242, 84, 27, 0.17) 0%, rgba(11, 15, 20, 0) 62%),
+    linear-gradient(160deg, #0D141D 0%, #0B0F14 54%, #111923 100%);
+  border: 1px solid rgba(20, 27, 36, 0.22);
   box-shadow:
-    0 18px 36px rgba(11, 15, 20, 0.24),
-    0 0 0 2px rgba(242, 84, 27, 0.35);
-  will-change: transform;
+    0 24px 52px rgba(11, 15, 20, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  user-select: none;
 }
 
-.hero-orbit__logo-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.hero-orbit__cards {
+.hero-drone-stage::before {
+  content: '';
   position: absolute;
   inset: 0;
+  background-image:
+    linear-gradient(rgba(244, 246, 248, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 246, 248, 0.038) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(circle at 52% 52%, rgba(0, 0, 0, 0.9) 20%, transparent 82%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-drone-canvas {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero-drone-canvas:active {
+  cursor: grabbing;
+}
+
+.drone-hud-top {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.9rem;
+  right: 0.9rem;
   z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
   pointer-events: none;
 }
 
-.orbit-card {
-  position: absolute;
-  width: 112px;
-  padding: 0.28rem;
-  border-radius: 11px;
-  background-color: #FFFFFF;
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 26px rgba(11, 15, 20, 0.12);
-  cursor: pointer;
-  pointer-events: auto;
-  text-align: left;
-  will-change: transform;
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
-}
-
-.orbit-card:hover {
-  z-index: 9;
-  border-color: var(--safety);
-  box-shadow: 0 18px 34px rgba(11, 15, 20, 0.22);
-}
-
-.orbit-card__img {
-  width: 100%;
-  aspect-ratio: 1 / 0.78;
-  object-fit: cover;
-  border-radius: 7px;
-  background-color: var(--obsidian);
-}
-
-.orbit-card__title {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.69rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.orbit-card__min {
-  display: block;
+.drone-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.76);
+  border: 1px solid rgba(244, 246, 248, 0.14);
+  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 0.59rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  color: var(--safety);
+  letter-spacing: 0.06em;
+  color: #F4F6F8;
+}
+
+.drone-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.85);
+}
+
+.drone-hud-stats {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.72);
+  border: 1px solid rgba(244, 246, 248, 0.12);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #94A3B8;
+}
+
+.drone-hud-stats strong {
+  color: #F4F6F8;
+  font-weight: 700;
+  margin-left: 0.18rem;
+}
+
+.drone-hud-bottom {
+  position: absolute;
+  bottom: 0.82rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drone-mode-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.24rem;
+  border-radius: 10px;
+  background: rgba(11, 15, 20, 0.82);
+  border: 1px solid rgba(244, 246, 248, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.drone-mode-btn {
+  padding: 0.34rem 0.66rem;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: #CBD5E1;
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.drone-mode-btn:hover {
+  color: #FFFFFF;
+}
+
+.drone-mode-btn.is-active {
+  background-color: var(--safety);
+  color: #FFFFFF;
+}
+
+.drone-mode-btn--ghost {
+  border-left: 1px solid rgba(244, 246, 248, 0.14);
+  border-radius: 0 7px 7px 0;
+  padding-left: 0.72rem;
+}
+
+.drone-hud-hint {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  color: rgba(226, 232, 240, 0.72);
+  pointer-events: none;
 }
 
 /* 4. FAIXA DOS 4 DIFERENCIAIS */
@@ -1314,8 +1383,8 @@ select {
   .info-split-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-orbit {
-    height: 400px;
+  .hero-drone-stage {
+    height: 430px;
   }
   .top-strip__text {
     font-size: 0.7rem;
@@ -1358,30 +1427,11 @@ select {
   .diffs-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero-orbit {
-    height: auto;
-    padding: 0.75rem 0.25rem;
-    perspective: none;
+  .hero-drone-stage {
+    height: 380px;
   }
-  .hero-orbit__logo {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 88px;
-    margin: 0 auto 0.85rem;
-    transform: none !important;
-  }
-  .hero-orbit__cards {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    pointer-events: auto;
-  }
-  .orbit-card {
-    position: static !important;
-    width: 100% !important;
-    transform: none !important;
+  .drone-hud-hint {
+    display: none;
   }
   .site-footer__brand {
     flex-direction: column;

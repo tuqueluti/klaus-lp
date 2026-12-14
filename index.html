@@ -195,25 +195,40 @@
             </div>
           </div>
 
-          <!-- PALCO ORBITAL 60FPS: OPERAÇÕES REAIS FLUTUANDO AO REDOR DO SÍMBOLO KLAUS -->
-          <div id="hero-orbit-stage" class="hero-orbit" aria-label="Operações reais da Klaus flutuando ao redor do símbolo">
-            <a
-              href="#solucoes"
-              id="hero-orbit-logo"
-              class="hero-orbit__logo"
-              aria-label="KLAUS • Ver soluções de limpeza em altura"
-            >
-              <img
-                src="./assets/brand/Klaus_Avatar_Instagram_1080.svg"
-                alt="Símbolo KLAUS Limpeza com Drones, Venda e Mentoria"
-                width="148"
-                height="148"
-                class="hero-orbit__logo-img"
-                fetchpriority="high"
-              />
-            </a>
+          <!-- PALCO 3D INTERATIVO PBR: DRONE INDUSTRIAL SKYCLEAN / KLAUS (MOUSE + SCROLL + ARRASTO 360°) -->
+          <div
+            id="hero-drone-stage"
+            class="hero-drone-stage"
+            aria-label="Modelo 3D interativo do drone industrial de limpeza Klaus reagindo ao mouse e à rolagem"
+          >
+            <div class="drone-hud-top" aria-hidden="true">
+              <span class="drone-hud-chip drone-hud-chip--live">
+                <span class="drone-hud-dot"></span>
+                SKYCLEAN X9 • ANAC
+              </span>
+              <div class="drone-hud-stats">
+                <span>ALT <strong id="hud-val-alt">12.4 m</strong></span>
+                <span>PRESSÃO <strong id="hud-val-press">165 BAR</strong></span>
+                <span>MODO <strong id="hud-val-mode">ESPUMA QUÍMICA</strong></span>
+              </div>
+            </div>
 
-            <div id="hero-orbit-cards" class="hero-orbit__cards"></div>
+            <canvas id="klaus-drone-canvas" class="hero-drone-canvas"></canvas>
+
+            <div class="drone-hud-bottom">
+              <div class="drone-mode-group" role="group" aria-label="Modo de operação do jato 3D">
+                <button type="button" class="drone-mode-btn is-active" data-spray-mode="foam">
+                  Espuma Química
+                </button>
+                <button type="button" class="drone-mode-btn" data-spray-mode="water">
+                  Água Pura 0 PPM
+                </button>
+                <button type="button" class="drone-mode-btn drone-mode-btn--ghost" id="drone-orbit-btn">
+                  Girar 360°
+                </button>
+              </div>
+              <span class="drone-hud-hint">Mova o mouse, arraste ou role a página</span>
+            </div>
           </div>
         </div>
       </section>
