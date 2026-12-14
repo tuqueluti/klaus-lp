@@ -205,12 +205,12 @@ function initSolutionModal(): { openModal: (id: string) => void } {
     body.innerHTML = `
       <img src="${sol.image}" alt="${escapeHtml(sol.name)}" class="pmodal__img" />
       <span class="eyebrow">${escapeHtml(sol.tagMono)}</span>
-      <h3 id="pmodal-title" style="margin:0.2rem 0 0.6rem;font-size:1.35rem;font-weight:800;">${escapeHtml(sol.name)}</h3>
-      <p style="margin:0 0 0.8rem;font-size:0.9rem;color:#334155;">${escapeHtml(sol.summary)}</p>
-      <div style="background:#F4F6F8;padding:0.85rem;border-radius:10px;margin-bottom:1rem;font-size:0.83rem;display:grid;gap:0.4rem;">
-        <div><strong>Substratos:</strong> ${escapeHtml(sol.substrates)}</div>
-        <div><strong>Segurança NR-35:</strong> ${escapeHtml(sol.safetyAdvantage)}</div>
-        <div><strong>Produtividade:</strong> ${escapeHtml(sol.speedGain)}</div>
+      <h3 id="pmodal-title" style="margin:0.2rem 0 0.6rem;font-size:1.35rem;font-weight:800;color:#F4F6F8;">${escapeHtml(sol.name)}</h3>
+      <p style="margin:0 0 0.85rem;font-size:0.9rem;color:#9BA8BA;">${escapeHtml(sol.summary)}</p>
+      <div style="background:#0B0F14;border:1px solid rgba(244,246,248,0.1);padding:0.9rem;border-radius:10px;margin-bottom:1rem;font-size:0.83rem;color:#CBD5E1;display:grid;gap:0.42rem;">
+        <div><strong style="color:#F4F6F8;">Substratos:</strong> ${escapeHtml(sol.substrates)}</div>
+        <div><strong style="color:#F4F6F8;">Segurança NR-35:</strong> ${escapeHtml(sol.safetyAdvantage)}</div>
+        <div><strong style="color:#F4F6F8;">Produtividade:</strong> ${escapeHtml(sol.speedGain)}</div>
       </div>
       <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn ${sol.ctaType === 'mentoria' ? 'btn--safety' : 'btn--whatsapp'} btn--lg btn--full">
         ${WA_ICON_SM}

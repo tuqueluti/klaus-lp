@@ -62,7 +62,7 @@
       <div class="container site-header__main">
         <a href="#topo" class="brand-logo" aria-label="KLAUS Limpeza com Drones, Venda e Mentoria">
           <img
-            src="./assets/brand/Klaus_Horizontal_Positiva_FundoClaro.svg"
+            src="./assets/brand/Klaus_Horizontal_Negativa_FundoEscuro.svg"
             alt="KLAUS Limpeza com Drones, Venda e Mentoria"
             width="196"
             height="56"
@@ -115,9 +115,18 @@
 
     <main id="conteudo-principal">
       <!-- ====================================================================
-           3. HERO ENXUTA: DIRECIONADOR RÁPIDO + PALCO ORBITAL 60FPS COM LOGO KLAUS
+           3. HERO IMERSIVA EM TELA CHEIA: DRONE 3D LIVRE SEM CAIXA REAGINDO EM TODA A HERO
            ==================================================================== -->
-      <section class="hero-section">
+      <section class="hero-section" id="hero-section">
+        <!-- Camada 3D transparente ocupando 100% da Hero (sem caixa, sem borda) -->
+        <div
+          id="hero-drone-stage"
+          class="hero-drone-layer"
+          aria-label="Modelo 3D interativo em tempo real do drone industrial de limpeza Klaus"
+        >
+          <canvas id="klaus-drone-canvas" class="hero-drone-canvas"></canvas>
+        </div>
+
         <div class="container hero-grid">
           <div class="hero-copy">
             <div class="safety-pill">
@@ -195,14 +204,10 @@
             </div>
           </div>
 
-          <!-- PALCO 3D INTERATIVO PBR: DRONE INDUSTRIAL SKYCLEAN / KLAUS (MOUSE + SCROLL + ARRASTO 360°) -->
-          <div
-            id="hero-drone-stage"
-            class="hero-drone-stage"
-            aria-label="Modelo 3D interativo do drone industrial de limpeza Klaus reagindo ao mouse e à rolagem"
-          >
+          <!-- Espaço de voo livre à direita + HUD minimalista flutuante sem caixa -->
+          <div class="hero-drone-hud-col">
             <div class="drone-hud-top" aria-hidden="true">
-              <span class="drone-hud-chip drone-hud-chip--live">
+              <span class="drone-hud-chip">
                 <span class="drone-hud-dot"></span>
                 SKYCLEAN X9 • ANAC
               </span>
@@ -212,8 +217,6 @@
                 <span>MODO <strong id="hud-val-mode">ESPUMA QUÍMICA</strong></span>
               </div>
             </div>
-
-            <canvas id="klaus-drone-canvas" class="hero-drone-canvas"></canvas>
 
             <div class="drone-hud-bottom">
               <div class="drone-mode-group" role="group" aria-label="Modo de operação do jato 3D">
@@ -227,7 +230,6 @@
                   Girar 360°
                 </button>
               </div>
-              <span class="drone-hud-hint">Mova o mouse, arraste ou role a página</span>
             </div>
           </div>
         </div>

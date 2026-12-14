@@ -470,38 +470,43 @@ export function initKlausDroneHero(canvasEl: HTMLCanvasElement): DroneHeroContro
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.AgXToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.16;
+  renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
 
-  // Studio PBR Environment via PMREMGenerator (calibrated environmentIntensity = 0.58 per Three.js r187 guide)
+  // Studio PBR Environment via PMREMGenerator (calibrated environmentIntensity = 0.60 per Three.js r187 guide)
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
   const envRT = pmrem.fromScene(roomEnv, 0.04);
   roomEnv.dispose();
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.58;
+  scene.environmentIntensity = 0.60;
 
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 40);
-  camera.position.set(0, 0.92, 4.05);
-  camera.lookAt(0, -0.04, 0.12);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 45);
+  camera.position.set(0, 1.15, 5.15);
+  camera.lookAt(0, -0.06, 0.15);
 
-  // Studio Three-Point + Safety Accent Lighting
-  const keyLight = new THREE.DirectionalLight(0xFFFBF5, 2.75);
-  keyLight.position.set(3.4, 4.6, 3.2);
+  // Studio Three-Point + Silver Hair-Rim + Safety Orange Bounce for Dark Obsidian Hero
+  const keyLight = new THREE.DirectionalLight(0xFFFBF5, 3.05);
+  keyLight.position.set(3.8, 4.8, 3.4);
   scene.add(keyLight);
 
-  const skyRimLight = new THREE.DirectionalLight(0x7DD3FC, 1.65);
-  skyRimLight.position.set(-3.8, 2.4, -3.2);
+  const skyRimLight = new THREE.DirectionalLight(0x7DD3FC, 2.45);
+  skyRimLight.position.set(-4.0, 2.8, -3.4);
   scene.add(skyRimLight);
 
-  const orangeBounce = new THREE.PointLight(0xF2541B, 2.1, 6.5, 1.6);
-  orangeBounce.position.set(1.4, -1.35, 1.6);
+  const silverHairLight = new THREE.DirectionalLight(0xF8FAFC, 1.95);
+  silverHairLight.position.set(2.2, 4.2, -3.8);
+  scene.add(silverHairLight);
+
+  const orangeBounce = new THREE.PointLight(0xF2541B, 2.4, 7.5, 1.5);
+  orangeBounce.position.set(1.8, -1.35, 1.8);
   scene.add(orangeBounce);
 
-  const frontFill = new THREE.DirectionalLight(0xE2E8F0, 0.85);
-  frontFill.position.set(-1.2, 0.6, 4.0);
+  const frontFill = new THREE.DirectionalLight(0xE2E8F0, 1.0);
+  frontFill.position.set(-1.0, 0.8, 4.2);
   scene.add(frontFill);
 
   // Disposables tracker
@@ -1277,17 +1282,29 @@ export function initKlausDroneHero(canvasEl: HTMLCanvasElement): DroneHeroContro
     setSprayMode('water');
   }
 
-  // ResizeObserver for crisp responsive aspect ratio on desktop & mobile
+  // ResizeObserver for crisp full-Hero transparent canvas on desktop & stacked open airspace on mobile
+  let isFullHeroWide = window.innerWidth > 860;
+  let anchorX = 1.32;
+
   const updateSize = (): void => {
     const rect = stageEl.getBoundingClientRect();
     const w = Math.max(260, Math.floor(rect.width));
     const h = Math.max(260, Math.floor(rect.height));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Frame entire 360° safety cage + forward carbon lance + volumetric high-pressure spray plume inside viewport!
-    const portraitBoost = camera.aspect < 1.15 ? (1.15 - camera.aspect) * 1.65 : 0;
-    camera.position.set(0.06, 1.24, 5.25 + portraitBoost);
-    camera.lookAt(-0.06, -0.08, 0.22);
+    isFullHeroWide = window.innerWidth > 860 && w > 860;
+
+    if (isFullHeroWide) {
+      // Full-Hero wide canvas: anchor drone in right-half airspace, leaving full center Hero open for spray jet & flight glide!
+      camera.position.set(0, 1.14, 5.15);
+      camera.lookAt(0, -0.06, 0.16);
+      anchorX = THREE.MathUtils.clamp(camera.aspect * 0.60, 0.92, 1.44);
+    } else {
+      const portraitBoost = camera.aspect < 1.2 ? (1.2 - camera.aspect) * 1.55 : 0;
+      camera.position.set(0.05, 1.22, 5.20 + portraitBoost);
+      camera.lookAt(-0.05, -0.08, 0.20);
+      anchorX = 0.16;
+    }
     camera.updateProjectionMatrix();
   };
   const ro = new ResizeObserver(updateSize);
@@ -1330,20 +1347,22 @@ export function initKlausDroneHero(canvasEl: HTMLCanvasElement): DroneHeroContro
     userOrbitPitch += (targetOrbitPitch - userOrbitPitch) * lerpFactor;
 
     // Base showcase angle (-34 deg front-three-quarter view showing nose, 360 cage, X9 motors & forward lance!)
-    // As user scrolls (0 -> 1): rotates smoothly across to side/attack angle (+0.78 rad), climbs & pitches forward!
-    const baseYaw = -0.58 + smoothScroll * 0.86;
-    const hoverBobY = prefersReduced ? 0 : Math.sin(t * 1.9) * 0.028 + Math.cos(t * 3.1) * 0.008;
-    const hoverMicroRoll = prefersReduced ? 0 : Math.sin(t * 1.45) * 0.014;
+    // As user scrolls (0 -> 1): sweeps across the Hero into active facade-wash attack angle!
+    const baseYaw = -0.58 + smoothScroll * 0.94;
+    const hoverBobY = prefersReduced ? 0 : Math.sin(t * 1.9) * 0.032 + Math.cos(t * 3.1) * 0.009;
+    const hoverMicroRoll = prefersReduced ? 0 : Math.sin(t * 1.45) * 0.015;
 
-    // Aerodynamic flight banking toward mouse cursor + scroll attack pitch
-    const bankRoll = -smoothPtrX * 0.21 + hoverMicroRoll;
-    const flightPitch = 0.07 + smoothScroll * 0.14 + smoothPtrY * 0.16 + userOrbitPitch;
-    const flightYaw = baseYaw + smoothPtrX * 0.28 + userOrbitYaw;
+    // Aerodynamic flight banking & full-Hero glide toward mouse cursor + scroll trajectory
+    const glideXSpan = isFullHeroWide ? 0.36 : 0.15;
+    const scrollXSweep = isFullHeroWide ? -0.46 : -0.22;
+    const bankRoll = -smoothPtrX * 0.24 + hoverMicroRoll;
+    const flightPitch = 0.07 + smoothScroll * 0.15 + smoothPtrY * 0.18 + userOrbitPitch;
+    const flightYaw = baseYaw + smoothPtrX * 0.32 + userOrbitYaw;
 
     droneGroup.position.set(
-      0.16 + smoothPtrX * 0.14 - smoothScroll * 0.24,
-      0.14 + hoverBobY + smoothScroll * 0.12 - smoothPtrY * 0.06,
-      -0.12 + smoothScroll * 0.18,
+      anchorX + smoothPtrX * glideXSpan + smoothScroll * scrollXSweep,
+      0.10 + hoverBobY + smoothScroll * 0.16 - smoothPtrY * 0.12,
+      -0.08 + smoothScroll * 0.34,
     );
     droneGroup.rotation.order = 'YXZ';
     droneGroup.rotation.y = flightYaw;

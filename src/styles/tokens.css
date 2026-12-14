@@ -1,36 +1,40 @@
 :root {
   /* ==========================================================================
-     MANUAL DE IDENTIDADE VISUAL KLAUS • LIMPEZA SEGURA E MENTORIA
-     Aço Obsidiana (#0B0F14) | Névoa Técnica (#F4F6F8) | Laranja NR-35 (#F2541B)
-     Ciano Água 0 PPM (#0EA5E9) | Verde Conversão WhatsApp (#127A3E)
+     MANUAL DE IDENTIDADE VISUAL KLAUS • TEMA ESCURO INTEGRAL (AÇO OBSIDIANA)
+     Base Obsidiana (#080B0F / #0B0F14) | Titânio (#111720 / #17202C)
+     Texto Névoa Técnica (#F4F6F8) | Laranja NR-35 (#F2541B) | Ciano 0 PPM (#38BDF8)
      ========================================================================== */
-  --bg-mist: #F4F6F8;
-  --bg-mist-soft: #E9EEF4;
-  --bg-card: #FFFFFF;
+  color-scheme: dark;
 
-  --obsidian: #0B0F14;
-  --titanium: #141B24;
-  --titanium-elev: #1C2633;
+  --bg-canvas: #080B0F;
+  --bg-section: #0B0F14;
+  --bg-section-alt: #0E141C;
+  --bg-card: #121923;
+  --bg-elev: #182230;
 
-  --ink: #0B0F14;
-  --ink-muted: #334155;
-  --ink-subtle: #64748B;
+  --obsidian: #080B0F;
+  --titanium: #121923;
+  --titanium-elev: #1C2736;
+
+  --ink: #F4F6F8;
+  --ink-muted: #9BA8BA;
+  --ink-subtle: #78879B;
   --ink-on-dark: #F4F6F8;
-  --ink-dark-muted: #94A3B8;
+  --ink-dark-muted: #9BA8BA;
 
-  --line: #CBD5E1;
-  --line-soft: #DCE3EC;
+  --line: rgba(244, 246, 248, 0.14);
+  --line-soft: rgba(244, 246, 248, 0.08);
   --line-on-dark: rgba(244, 246, 248, 0.14);
 
   --safety: #F2541B;
-  --safety-hover: #D9430E;
-  --safety-tint: #FFF1EB;
-  --water-cyan: #0EA5E9;
-  --water-tint: #E0F2FE;
+  --safety-hover: #FF6933;
+  --safety-tint: rgba(242, 84, 27, 0.14);
+  --water-cyan: #38BDF8;
+  --water-tint: rgba(56, 189, 248, 0.14);
 
-  --whatsapp: #127A3E;
-  --whatsapp-hover: #0D6130;
-  --whatsapp-tint: #E8F6EE;
+  --whatsapp: #158844;
+  --whatsapp-hover: #19A050;
+  --whatsapp-tint: rgba(21, 136, 68, 0.16);
 
   --font-sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-serif: 'Instrument Serif', Georgia, serif;
@@ -42,9 +46,9 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 6px 18px rgba(11, 15, 20, 0.06);
-  --shadow-card: 0 14px 34px -10px rgba(11, 15, 20, 0.11);
-  --shadow-elev: 0 24px 52px -12px rgba(11, 15, 20, 0.22);
+  --shadow-sm: 0 8px 22px rgba(0, 0, 0, 0.36);
+  --shadow-card: 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+  --shadow-elev: 0 28px 60px -12px rgba(0, 0, 0, 0.72);
 
   --dur-press: 130ms;
   --dur-fast: 190ms;
