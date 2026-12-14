@@ -29,8 +29,8 @@ export interface KlausSolution {
 export const BRAND_CONTACT = {
   brandName: 'KLAUS',
   tagline: 'Limpeza com Drones, Venda e Mentoria',
-  whatsappDisplay: '+55 48 9145-6151',
-  whatsappDigits: '554891456151',
+  whatsappDisplay: '+55 48 99145-6151',
+  whatsappDigits: '5548991456151',
   pdfPresentationUrl: './assets/docs/Klaus_Apresentacao_Executiva.pdf',
   activeStates: ['SC', 'RS', 'MG', 'MT', 'CE'],
 };
