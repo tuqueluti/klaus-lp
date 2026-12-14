@@ -1,6 +1,6 @@
 # Guia Rápido: Como Editar a Landing Page KLAUS
 
-Landing Page construída no mesmo padrão escaneável e de alta conversão da `ffdecoraru-lp`, aplicada integralmente ao Manual de Identidade Visual **KLAUS — Limpeza Segura e Mentoria**.
+Landing Page construída no mesmo padrão escaneável e de alta conversão da `ffdecoraru-lp`, aplicada integralmente ao Manual de Identidade Visual **KLAUS — Limpeza com Drones, Venda e Mentoria**.
 
 ## 1. Onde alterar WhatsApp, soluções B2B, estados ativos e FAQs
 Abra [`src/data/klaus-data.ts`](./src/data/klaus-data.ts):

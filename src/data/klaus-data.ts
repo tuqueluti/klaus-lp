@@ -28,7 +28,7 @@ export interface KlausSolution {
 
 export const BRAND_CONTACT = {
   brandName: 'KLAUS',
-  tagline: 'Limpeza Segura e Mentoria',
+  tagline: 'Limpeza com Drones, Venda e Mentoria',
   whatsappDisplay: '+55 48 9145-6151',
   whatsappDigits: '554891456151',
   pdfPresentationUrl: './assets/docs/Klaus_Apresentacao_Executiva.pdf',
@@ -45,7 +45,7 @@ export const SEGMENTS: { id: SegmentId; label: string }[] = [
   { id: 'predial', label: 'Predial & Fachadas' },
   { id: 'construtoras', label: 'Construtoras & Pós-Obra' },
   { id: 'solar', label: 'Usinas Solares' },
-  { id: 'mentoria', label: 'Mentoria Regional' },
+  { id: 'mentoria', label: 'Venda de Drones & Mentoria' },
 ];
 
 export const HERO_ORBIT_ITEMS = [
@@ -107,8 +107,8 @@ export const HERO_ORBIT_ITEMS = [
   },
   {
     solutionId: 'mentoria-implantacao-regional',
-    label: 'Mentoria 6 Meses',
-    subTag: 'Abra na Sua Cidade',
+    label: 'Venda & Mentoria',
+    subTag: 'Drone + 6 Meses',
     image: './assets/ops/op_09_mentoria_skyclean.jpg',
     xPct: 13,
     yPct: 51,
@@ -138,10 +138,10 @@ export const DIFFERENTIALS = [
     highlight: false,
   },
   {
-    badge: 'Expansão Nacional Klaus',
-    title: 'Mentoria prática para novas cidades',
+    badge: 'Venda Oficial & Mentoria',
+    title: 'Venda de drones e mentoria regional',
     description:
-      'Implantação completa com drone nacional SkyClean a preço de fábrica, 6 meses de acompanhamento e entrada para a rede licenciada.',
+      'Comercialização do drone nacional SkyClean a preço oficial de fábrica, 6 meses de mentoria prática e entrada para a rede licenciada.',
     highlight: true,
   },
 ];
@@ -283,20 +283,20 @@ export const KLAUS_SOLUTIONS: KlausSolution[] = [
   {
     id: 'mentoria-implantacao-regional',
     segment: 'mentoria',
-    segmentLabel: 'Expansão Regional',
-    tagMono: 'SKYCLEAN ANAC • 6 MESES DE CAMPO',
-    name: 'Mentoria Klaus: Leve a Operação para Sua Cidade',
-    substrates: 'Programa completo de implantação técnica, química, fiscal e comercial B2B',
+    segmentLabel: 'Venda & Mentoria',
+    tagMono: 'VENDA OFICIAL SKYCLEAN • 6 MESES DE CAMPO',
+    name: 'Venda de Drone Homologado + Mentoria Klaus',
+    substrates: 'Comercialização oficial SkyClean ANAC/SISANT + implantação técnica, química, fiscal e comercial',
     image: './assets/ops/op_09_mentoria_skyclean.jpg',
     summary:
-      'Intermediação do drone nacional SkyClean pelo exato valor de tabela da fábrica, treinamento presencial de voo e segurança, 6 meses de acompanhamento direto e ingresso na rede licenciada Klaus.',
-    safetyAdvantage: 'Comece blindado contra drones adaptados e multas fiscais interestaduais',
+      'Venda direta do drone nacional SkyClean pelo exato valor de tabela da fábrica, treinamento presencial de voo e segurança, 6 meses de acompanhamento direto e ingresso na rede licenciada Klaus.',
+    safetyAdvantage: 'Equipamento homologado para limpeza + blindagem contra multas fiscais',
     speedGain: 'Acesso a demandas nacionais após homologação operacional',
     ctaType: 'mentoria',
     options: [
-      { label: 'Novo Operador Regional (1 Kit SkyClean + Mentoria)', referenceNote: 'Mesma tabela da fábrica' },
-      { label: 'Empresa de Facilities / SST (Expansão de Portfólio)', referenceNote: 'Treinamento de equipe in-loco' },
-      { label: 'Operação Multi-Drones Industrial', referenceNote: 'Implantação assistida em contrato real' },
+      { label: 'Compra 1 Kit SkyClean + Mentoria 6 Meses', referenceNote: 'Mesma tabela oficial da fábrica' },
+      { label: 'Aquisição para Empresa de Facilities / SST', referenceNote: 'Treinamento de equipe in-loco' },
+      { label: 'Frota Multi-Drones Industrial', referenceNote: 'Implantação assistida em contrato real' },
     ],
   },
 ];

@@ -31,16 +31,16 @@ function buildSolutionWhatsAppUrl(sol: KlausSolution, optIndex = 0): string {
   if (sol.ctaType === 'mentoria') {
     return buildWhatsAppUrl(
       [
-        'Olá, equipe Klaus! Vim pela página oficial e quero consultar a Mentoria e Implantação Regional:',
+        'Olá, equipe Klaus! Vim pela página oficial e quero informações sobre Compra de Drone e Mentoria Regional:',
         `• Modalidade: ${sol.name}`,
-        `• Perfil/Escopo: ${opt.label}`,
-        'Gostaria de verificar se minha cidade/região ainda está disponível.',
+        `• Escopo: ${opt.label}`,
+        'Gostaria de consultar valores de tabela e disponibilidade na minha cidade/região.',
       ].join('\n'),
     );
   }
   return buildWhatsAppUrl(
     [
-      'Olá, equipe Klaus! Vim pela página oficial e gostaria de solicitar um orçamento de limpeza segura com drones:',
+      'Olá, equipe Klaus! Vim pela página oficial e gostaria de solicitar um orçamento de limpeza com drones:',
       `• Serviço: ${sol.name}`,
       `• Porte/Escopo: ${opt.label}`,
       'Podemos alinhar uma avaliação técnica?',
@@ -50,7 +50,7 @@ function buildSolutionWhatsAppUrl(sol: KlausSolution, optIndex = 0): string {
 
 function hydrateStaticSections(): void {
   const defaultWa = buildWhatsAppUrl(
-    'Olá, equipe Klaus! Vim pela página oficial e gostaria de atendimento sobre limpeza segura com drones / mentoria.',
+    'Olá, equipe Klaus! Vim pela página oficial e gostaria de atendimento sobre limpeza com drones, venda de equipamentos ou mentoria.',
   );
   setHref('header-wa-btn', defaultWa);
   setHref('footer-wa-btn', defaultWa);
@@ -109,13 +109,16 @@ function initHeroQuickFinder(): void {
     const val = goalSel.value;
     const city = cityInp?.value.trim() || 'a informar';
 
-    if (val === 'mentoria-cidade') {
-      if (waLabel) waLabel.textContent = 'Consultar minha cidade no WhatsApp';
+    if (val === 'mentoria-cidade' || val === 'venda-drone') {
+      if (waLabel) {
+        waLabel.textContent =
+          val === 'venda-drone' ? 'Consultar compra do drone no WhatsApp' : 'Consultar minha cidade no WhatsApp';
+      }
       waBtn.href = buildWhatsAppUrl(
         [
-          'Olá, equipe Klaus! Vim pela página oficial e quero consultar a disponibilidade da Mentoria Regional:',
+          'Olá, equipe Klaus! Vim pela página oficial e tenho interesse em Compra de Drone Homologado + Mentoria Regional:',
           `• Cidade/Estado de interesse: ${city}`,
-          'Gostaria de entender o modelo SkyClean a preço de fábrica + 6 meses de acompanhamento.',
+          'Gostaria de consultar o valor de tabela de fábrica do SkyClean e os 6 meses de acompanhamento.',
         ].join('\n'),
       );
       return;
@@ -144,7 +147,7 @@ function initHeroQuickFinder(): void {
   scrollBtn?.addEventListener('click', () => {
     const val = goalSel?.value || '';
     const city = cityInp?.value.trim() || '';
-    if (val === 'mentoria-cidade') {
+    if (val === 'mentoria-cidade' || val === 'venda-drone') {
       const menCity = document.getElementById('men-city') as HTMLInputElement | null;
       if (menCity && city) menCity.value = city;
       document.getElementById('mentoria-regional')?.scrollIntoView({ behavior: 'smooth' });
@@ -285,7 +288,7 @@ function initSolutionModal(): { openModal: (id: string) => void } {
       </div>
       <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn ${sol.ctaType === 'mentoria' ? 'btn--safety' : 'btn--whatsapp'} btn--lg btn--full">
         ${WA_ICON_SM}
-        <span>${sol.ctaType === 'mentoria' ? 'Consultar Cidade no WhatsApp' : 'Solicitar Orçamento no WhatsApp'}</span>
+        <span>${sol.ctaType === 'mentoria' ? 'Consultar Drone & Mentoria no WhatsApp' : 'Solicitar Orçamento no WhatsApp'}</span>
       </a>
     `;
     dialog.showModal();
@@ -379,7 +382,7 @@ function initSolutionsCatalog(onOpenModal: (id: string) => void): void {
             data-sol-wa="${sol.id}"
           >
             ${WA_ICON_SM}
-            <span>${isMen ? 'Consultar Cidade no WhatsApp' : 'Orçamento no WhatsApp'}</span>
+            <span>${isMen ? 'Consultar Drone & Mentoria' : 'Orçamento no WhatsApp'}</span>
           </a>
         </div>
       </article>
@@ -512,7 +515,7 @@ function initConversionForms(): void {
     const question = (document.getElementById('men-question') as HTMLInputElement).value.trim();
 
     const lines = [
-      'Olá, equipe Klaus! Tenho interesse na *Mentoria e Implantação Regional* na minha cidade:',
+      'Olá, equipe Klaus! Tenho interesse em *Compra de Drone Homologado + Mentoria Regional* na minha cidade:',
       `• *Nome:* ${name}`,
       `• *Cidade/UF pretendida:* ${city}`,
       `• *Perfil atual:* ${profile}`,
