@@ -1,461 +1,458 @@
+import './styles/tokens.css';
 import './styles/lp.css';
+
 import {
-  DIFFERENTIALS,
-  FAQS_B2B,
-  FAQS_MENTORIA,
-  KLAUS_SOLUTIONS,
-  SEGMENTS,
+  FAQ_ITEMS,
+  MENTORSHIP_PILLARS,
+  METHOD_PILLARS,
+  PROCESS_STEPS,
+  SERVICE_ACCORDION_ITEMS,
   buildWhatsAppUrl,
-  type KlausSolution,
-  type SegmentId,
 } from './data/klaus-data';
 import { initKlausDroneHero, type SprayMode } from './three/klaus-drone-hero';
 
-const WA_ICON_SM = `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01Zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.17-.48-.29Z"/></svg>`;
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function setHref(id: string, href: string): void {
-  const el = document.getElementById(id) as HTMLAnchorElement | null;
-  if (el) el.href = href;
-}
-
-function buildSolutionWhatsAppUrl(sol: KlausSolution, optIndex = 0): string {
-  const opt = sol.options[Math.max(0, Math.min(optIndex, sol.options.length - 1))];
-  if (sol.ctaType === 'mentoria') {
-    return buildWhatsAppUrl(
-      [
-        'Olá, equipe Klaus! Vim pela página oficial e quero informações sobre Compra de Drone e Mentoria Regional:',
-        `• Modalidade: ${sol.name}`,
-        `• Escopo: ${opt.label}`,
-        'Gostaria de consultar valores de tabela e disponibilidade na minha cidade/região.',
-      ].join('\n'),
-    );
-  }
-  return buildWhatsAppUrl(
+/* ==========================================================================
+   1. LINKS DIRETOS DO WHATSAPP (+55 48 99145-6151) COM CONTEXTO CLARO
+   ========================================================================== */
+function wirePrimaryWhatsAppLinks(): void {
+  const bindings: Array<[string, string]> = [
     [
-      'Olá, equipe Klaus! Vim pela página oficial e gostaria de solicitar um orçamento de limpeza com drones:',
-      `• Serviço: ${sol.name}`,
-      `• Porte/Escopo: ${opt.label}`,
-      'Podemos alinhar uma avaliação técnica?',
-    ].join('\n'),
-  );
-}
+      'nav-wa-cta',
+      'Olá, equipe Klaus. Vim pelo site e quero solicitar um atendimento (Limpeza Região Sul ou Mentoria/Venda de Drones).',
+    ],
+    [
+      'mobile-wa-cta',
+      'Olá, equipe Klaus. Vim pelo site e quero solicitar atendimento pelo WhatsApp.',
+    ],
+    [
+      'hero-wa-primary',
+      'Olá, equipe Klaus. Vim pelo site e quero pedir um orçamento de limpeza com drone na Região Sul (SC, RS ou PR).',
+    ],
+    [
+      'ba-wa-cta',
+      'Olá, equipe Klaus. Vi o antes e depois no site e quero orçar a limpeza da nossa estrutura na Região Sul.',
+    ],
+    [
+      'steps-wa-cta',
+      'Olá, equipe Klaus. Quero iniciar uma avaliação técnica pelo WhatsApp para limpeza com drone.',
+    ],
+    [
+      'mentorship-wa-cta',
+      'Olá, equipe Klaus. Tenho interesse na compra do drone homologado, treinamento e mentoria (nível Brasil e Américas).',
+    ],
+    [
+      'regions-wa-cta',
+      'Olá, equipe Klaus. Quero falar sobre atendimento na minha região (Limpeza no Sul ou Mentoria/Venda no Brasil e Américas).',
+    ],
+    [
+      'faq-wa-link',
+      'Olá, equipe Klaus. Gostaria de tirar uma dúvida técnica sobre limpeza com drone ou mentoria.',
+    ],
+    [
+      'final-wa-cta',
+      'Olá, equipe Klaus. Vim pelo site e gostaria de falar com o time comercial.',
+    ],
+    [
+      'footer-wa-link',
+      'Olá, equipe Klaus. Vim pelo site oficial da Klaus Limpeza com Drones, Venda e Mentoria.',
+    ],
+    [
+      'floating-wa-fab',
+      'Olá, equipe Klaus. Vim pelo site e quero falar com a equipe pelo WhatsApp.',
+    ],
+  ];
 
-function hydrateStaticSections(): void {
-  const defaultWa = buildWhatsAppUrl(
-    'Olá, equipe Klaus! Vim pela página oficial e gostaria de atendimento sobre limpeza com drones, venda de equipamentos ou mentoria.',
-  );
-  setHref('header-wa-btn', defaultWa);
-  setHref('footer-wa-btn', defaultWa);
-  setHref('mobile-sticky-wa', defaultWa);
-
-  const diffsGrid = document.getElementById('diffs-grid');
-  if (diffsGrid) {
-    diffsGrid.innerHTML = DIFFERENTIALS.map(
-      (d) => `
-      <article class="diff-card ${d.highlight ? 'diff-card--highlight' : ''}">
-        <span class="diff-card__badge">${escapeHtml(d.badge)}</span>
-        <h3 class="diff-card__title">${escapeHtml(d.title)}</h3>
-        <p class="diff-card__desc">${escapeHtml(d.description)}</p>
-      </article>
-    `,
-    ).join('');
-  }
-
-  const faqB2b = document.getElementById('faq-b2b-list');
-  if (faqB2b) {
-    faqB2b.innerHTML = FAQS_B2B.map(
-      (f, idx) => `
-      <details class="faq-item" ${idx === 0 ? 'open' : ''}>
-        <summary>${escapeHtml(f.question)}</summary>
-        <p class="faq-item__answer">${escapeHtml(f.answer)}</p>
-      </details>
-    `,
-    ).join('');
-  }
-
-  const faqMen = document.getElementById('faq-mentoria-list');
-  if (faqMen) {
-    faqMen.innerHTML = FAQS_MENTORIA.map(
-      (f, idx) => `
-      <details class="faq-item" ${idx === 0 ? 'open' : ''}>
-        <summary>${escapeHtml(f.question)}</summary>
-        <p class="faq-item__answer">${escapeHtml(f.answer)}</p>
-      </details>
-    `,
-    ).join('');
+  for (const [id, msg] of bindings) {
+    const el = document.getElementById(id) as HTMLAnchorElement | null;
+    if (el) {
+      el.href = buildWhatsAppUrl(msg);
+    }
   }
 }
 
 /* ==========================================================================
-   HERO QUICK-FINDER: ATUALIZA LINK DO WHATSAPP EM TEMPO REAL OU ROLA ATÉ A ÁREA
+   2. NAVBAR MORPHING + MENU MOBILE + PARALLAX SUTIL NA HERO
    ========================================================================== */
-function initHeroQuickFinder(): void {
-  const goalSel = document.getElementById('finder-goal') as HTMLSelectElement | null;
-  const cityInp = document.getElementById('finder-city') as HTMLInputElement | null;
-  const scrollBtn = document.getElementById('finder-scroll-btn');
-  const waBtn = document.getElementById('finder-wa-btn') as HTMLAnchorElement | null;
-  const waLabel = document.getElementById('finder-wa-label');
+function initNavigationAndHeroParallax(): void {
+  const header = document.getElementById('site-nav');
+  const burger = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  const heroMedia = document.getElementById('hero-parallax-media');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function syncQuickFinder(): void {
-    if (!goalSel || !waBtn) return;
-    const val = goalSel.value;
-    const city = cityInp?.value.trim() || 'a informar';
-
-    if (val === 'mentoria-cidade' || val === 'venda-drone') {
-      if (waLabel) {
-        waLabel.textContent =
-          val === 'venda-drone' ? 'Consultar compra do drone no WhatsApp' : 'Consultar minha cidade no WhatsApp';
-      }
-      waBtn.href = buildWhatsAppUrl(
-        [
-          'Olá, equipe Klaus! Vim pela página oficial e tenho interesse em Compra de Drone Homologado + Mentoria Regional:',
-          `• Cidade/Estado de interesse: ${city}`,
-          'Gostaria de consultar o valor de tabela de fábrica do SkyClean e os 6 meses de acompanhamento.',
-        ].join('\n'),
-      );
-      return;
+  const onScroll = (): void => {
+    const y = window.scrollY;
+    if (header) {
+      header.classList.toggle('is-scrolled', y > 36);
     }
+    if (heroMedia && !prefersReduced && y < window.innerHeight * 1.2) {
+      const shift = Math.min(80, y * 0.2);
+      heroMedia.style.transform = `scale(1.06) translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    }
+  };
 
-    const labelMap: Record<string, string> = {
-      'orcamento-industrial': 'Planta Industrial, Silos ou Galpão',
-      'orcamento-predial': 'Prédio Comercial, Vidro Espelhado ou Condomínio',
-      'orcamento-telhado': 'Telhado Industrial ou Usina Solar',
-      'orcamento-construtora': 'Construtora (Teste de Vedação / Pós-Obra)',
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (burger && drawer) {
+    const closeDrawer = (): void => {
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.hidden = true;
     };
-    if (waLabel) waLabel.textContent = 'Pedir orçamento no WhatsApp';
-    waBtn.href = buildWhatsAppUrl(
-      [
-        'Olá, equipe Klaus! Vim pela página oficial e quero solicitar um orçamento de limpeza em altura com drones:',
-        `• Estrutura: ${labelMap[val] || 'Limpeza Predial e Industrial'}`,
-        `• Cidade/UF: ${city}`,
-      ].join('\n'),
-    );
+
+    burger.addEventListener('click', () => {
+      const isOpen = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!isOpen));
+      drawer.hidden = isOpen;
+      if (!isOpen && header) {
+        header.classList.add('is-scrolled');
+      } else {
+        onScroll();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
   }
-
-  goalSel?.addEventListener('change', syncQuickFinder);
-  cityInp?.addEventListener('input', syncQuickFinder);
-  syncQuickFinder();
-
-  scrollBtn?.addEventListener('click', () => {
-    const val = goalSel?.value || '';
-    const city = cityInp?.value.trim() || '';
-    if (val === 'mentoria-cidade' || val === 'venda-drone') {
-      const menCity = document.getElementById('men-city') as HTMLInputElement | null;
-      if (menCity && city) menCity.value = city;
-      document.getElementById('mentoria-regional')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      const b2bCity = document.getElementById('b2b-city') as HTMLInputElement | null;
-      if (b2bCity && city) b2bCity.value = city;
-      document.getElementById('orcamento-b2b')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
 }
 
 /* ==========================================================================
-   PALCO 3D INTERATIVO PBR NA HERO (DRONE INDUSTRIAL SKYCLEAN / KLAUS)
+   3. DRONE 3D INTERATIVO SEM CAIXA NA HERO (SKYCLEAN X9 • THREE.JS R187)
    ========================================================================== */
-function initHero3DStage(): void {
+function initHero3D(): void {
   const canvas = document.getElementById('klaus-drone-canvas') as HTMLCanvasElement | null;
   if (!canvas) return;
 
-  const ctrl = initKlausDroneHero(canvas);
-  if (!ctrl) return;
+  const controller = initKlausDroneHero(canvas);
+  if (!controller) return;
 
-  const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spray-mode]'));
-  modeBtns.forEach((btn) => {
+  const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-spray-mode]');
+  modeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const mode = (btn.dataset.sprayMode as SprayMode) || 'foam';
-      modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      ctrl.setSprayMode(mode);
+      controller.setSprayMode(mode);
+      modeButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
     });
   });
 
-  const orbitBtn = document.getElementById('drone-orbit-btn');
+  const orbitBtn = document.getElementById('btn-drone-orbit');
   orbitBtn?.addEventListener('click', () => {
-    ctrl.triggerOrbitPulse();
+    controller.triggerOrbitPulse();
   });
 }
 
 /* ==========================================================================
-   MODAL TÉCNICO DE SOLUÇÃO
+   4. ACORDEÃO HORIZONTAL EXPANSÍVEL DE 7 PAINÉIS (#SERVICOS)
    ========================================================================== */
-function initSolutionModal(): { openModal: (id: string) => void } {
-  const dialog = document.getElementById('solution-modal') as HTMLDialogElement | null;
-  const closeBtn = document.getElementById('pmodal-close');
-  const body = document.getElementById('pmodal-body');
+function renderServicesAccordion(): void {
+  const container = document.getElementById('services-accordion');
+  if (!container) return;
 
-  closeBtn?.addEventListener('click', () => dialog?.close());
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-  });
-
-  function openModal(id: string): void {
-    const sol = KLAUS_SOLUTIONS.find((s) => s.id === id);
-    if (!sol || !dialog || !body) return;
-
-    const waHref = buildSolutionWhatsAppUrl(sol, 0);
-    body.innerHTML = `
-      <img src="${sol.image}" alt="${escapeHtml(sol.name)}" class="pmodal__img" />
-      <span class="eyebrow">${escapeHtml(sol.tagMono)}</span>
-      <h3 id="pmodal-title" style="margin:0.2rem 0 0.6rem;font-size:1.35rem;font-weight:800;color:#F4F6F8;">${escapeHtml(sol.name)}</h3>
-      <p style="margin:0 0 0.85rem;font-size:0.9rem;color:#9BA8BA;">${escapeHtml(sol.summary)}</p>
-      <div style="background:#0B0F14;border:1px solid rgba(244,246,248,0.1);padding:0.9rem;border-radius:10px;margin-bottom:1rem;font-size:0.83rem;color:#CBD5E1;display:grid;gap:0.42rem;">
-        <div><strong style="color:#F4F6F8;">Substratos:</strong> ${escapeHtml(sol.substrates)}</div>
-        <div><strong style="color:#F4F6F8;">Segurança NR-35:</strong> ${escapeHtml(sol.safetyAdvantage)}</div>
-        <div><strong style="color:#F4F6F8;">Produtividade:</strong> ${escapeHtml(sol.speedGain)}</div>
-      </div>
-      <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn ${sol.ctaType === 'mentoria' ? 'btn--safety' : 'btn--whatsapp'} btn--lg btn--full">
-        ${WA_ICON_SM}
-        <span>${sol.ctaType === 'mentoria' ? 'Consultar Drone & Mentoria no WhatsApp' : 'Solicitar Orçamento no WhatsApp'}</span>
-      </a>
-    `;
-    dialog.showModal();
-  }
-
-  return { openModal };
-}
-
-/* ==========================================================================
-   VITRINE FILTRÁVEL DE SOLUÇÕES B2B & MENTORIA
-   ========================================================================== */
-function initSolutionsCatalog(onOpenModal: (id: string) => void): void {
-  const headerStrip = document.getElementById('header-seg-strip');
-  const pillsEl = document.getElementById('segment-pills');
-  const gridEl = document.getElementById('solutions-grid');
-  const countEl = document.getElementById('catalog-count');
-  const clearBtn = document.getElementById('catalog-clear-btn');
-  const emptyEl = document.getElementById('catalog-empty');
-  const emptyReset = document.getElementById('catalog-empty-reset');
-  const searchInp = document.getElementById('header-search-input') as HTMLInputElement | null;
-
-  let activeSeg: SegmentId = 'todos';
-  let query = '';
-  const selectedOpt = new Map<string, number>();
-
-  function syncControls(): void {
-    if (headerStrip) {
-      headerStrip.innerHTML = SEGMENTS.map(
-        (s) => `
-        <button type="button" class="hcat-link ${activeSeg === s.id ? 'is-active' : ''}" data-hseg="${s.id}">
-          ${escapeHtml(s.label)}
-        </button>
-      `,
-      ).join('');
-    }
-    if (pillsEl) {
-      pillsEl.innerHTML = SEGMENTS.map(
-        (s) => `
-        <button type="button" class="cat-pill ${activeSeg === s.id ? 'is-active' : ''}" data-seg-pill="${s.id}">
-          ${escapeHtml(s.label)}
-        </button>
-      `,
-      ).join('');
-    }
-  }
-
-  function renderCard(sol: KlausSolution): string {
-    const idx = selectedOpt.get(sol.id) ?? 0;
-    const opt = sol.options[idx] ?? sol.options[0];
-    const waHref = buildSolutionWhatsAppUrl(sol, idx);
-    const isMen = sol.ctaType === 'mentoria';
-
+  container.innerHTML = SERVICE_ACCORDION_ITEMS.map((item, idx) => {
+    const isActive = idx === 0;
+    const waHref = buildWhatsAppUrl(item.whatsappPrompt);
     return `
-      <article class="pcard ${isMen ? 'pcard--mentoria' : ''}" data-sol-card="${sol.id}">
-        <div class="pcard__media">
-          <button type="button" class="pcard__img-btn" data-open-modal="${sol.id}" aria-label="Ver detalhes de ${escapeHtml(sol.name)}">
-            <img src="${sol.image}" alt="${escapeHtml(sol.name)}" class="pcard__img" loading="lazy" />
-          </button>
-          <div class="pcard__badges">
-            <span class="pcard__pill ${isMen ? 'pcard__pill--safety' : ''}">${escapeHtml(sol.segmentLabel)}</span>
-          </div>
+      <article
+        class="acc-panel${isActive ? ' is-active' : ''}"
+        tabindex="0"
+        data-acc-index="${idx}"
+        aria-label="${item.title}"
+      >
+        <img
+          src="${item.image}"
+          alt="${item.imageAlt}"
+          class="acc-panel__img"
+          loading="lazy"
+          width="960"
+          height="1200"
+        />
+        <div class="acc-panel__scrim" aria-hidden="true"></div>
+
+        <div class="acc-panel__collapsed" aria-hidden="${isActive ? 'true' : 'false'}">
+          <span class="acc-panel__index">${item.index}</span>
+          <span class="acc-panel__vtitle">${item.shortTitle}</span>
         </div>
 
-        <div class="pcard__body">
-          <span class="pcard__mono">${escapeHtml(sol.tagMono)}</span>
-          <h3 class="pcard__title">
-            <button type="button" class="pcard__title-btn" data-open-modal="${sol.id}">
-              ${escapeHtml(sol.name)}
-            </button>
-          </h3>
-          <p class="pcard__desc">${escapeHtml(sol.summary)}</p>
-
-          <select class="pcard__select" data-sol-select="${sol.id}" aria-label="Porte para ${escapeHtml(sol.name)}">
-            ${sol.options
-              .map(
-                (o, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${escapeHtml(o.label)}</option>`,
-              )
-              .join('')}
-          </select>
-
-          <div class="pcard__meta-box">
-            <span class="pcard__meta-note" data-sol-note="${sol.id}">${escapeHtml(opt.referenceNote)}</span>
-            <button type="button" class="pcard__detail-link" data-open-modal="${sol.id}">Detalhes</button>
+        <div class="acc-panel__expanded">
+          <span class="acc-panel__tag">${item.tag}</span>
+          <h3 class="acc-panel__title">${item.title}</h3>
+          <p class="acc-panel__desc">${item.description}</p>
+          <div class="acc-panel__footer">
+            <span class="acc-panel__metric">${item.metric}</span>
+            <a
+              href="${waHref}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="acc-panel__cta"
+            >
+              <span>Orçar no WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
-
-          <a
-            href="${waHref}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn ${isMen ? 'btn--safety' : 'btn--whatsapp'} btn--sm btn--full"
-            data-sol-wa="${sol.id}"
-          >
-            ${WA_ICON_SM}
-            <span>${isMen ? 'Consultar Drone & Mentoria' : 'Orçamento no WhatsApp'}</span>
-          </a>
         </div>
       </article>
     `;
-  }
+  }).join('');
 
-  function renderGrid(): void {
-    if (!gridEl) return;
-    const q = query.trim().toLowerCase();
-    const filtered = KLAUS_SOLUTIONS.filter((s) => {
-      if (activeSeg !== 'todos' && s.segment !== activeSeg) return false;
-      if (!q) return true;
-      return `${s.name} ${s.segmentLabel} ${s.substrates} ${s.summary}`.toLowerCase().includes(q);
+  const panels = Array.from(container.querySelectorAll<HTMLElement>('.acc-panel'));
+  const activatePanel = (activeIdx: number): void => {
+    panels.forEach((panel, i) => {
+      const active = i === activeIdx;
+      panel.classList.toggle('is-active', active);
+      const collapsed = panel.querySelector('.acc-panel__collapsed');
+      if (collapsed) {
+        collapsed.setAttribute('aria-hidden', active ? 'true' : 'false');
+      }
     });
+  };
 
-    const isFiltered = activeSeg !== 'todos' || q.length > 0;
-    if (clearBtn) clearBtn.hidden = !isFiltered;
-    if (countEl) {
-      countEl.textContent =
-        filtered.length === 1
-          ? '1 solução especializada exibida'
-          : `${filtered.length} soluções especializadas exibidas`;
-    }
-
-    if (filtered.length === 0) {
-      gridEl.innerHTML = '';
-      if (emptyEl) emptyEl.hidden = false;
-      return;
-    }
-    if (emptyEl) emptyEl.hidden = true;
-    gridEl.innerHTML = filtered.map(renderCard).join('');
-  }
-
-  function reset(): void {
-    activeSeg = 'todos';
-    query = '';
-    if (searchInp) searchInp.value = '';
-    syncControls();
-    renderGrid();
-  }
-
-  headerStrip?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hseg]');
-    if (!btn) return;
-    activeSeg = (btn.dataset.hseg as SegmentId) || 'todos';
-    syncControls();
-    renderGrid();
-    document.getElementById('solucoes')?.scrollIntoView({ behavior: 'smooth' });
+  panels.forEach((panel, idx) => {
+    panel.addEventListener('mouseenter', () => {
+      if (window.innerWidth >= 1024) activatePanel(idx);
+    });
+    panel.addEventListener('click', (ev) => {
+      if ((ev.target as HTMLElement).closest('a')) return;
+      if (window.innerWidth >= 1024) activatePanel(idx);
+    });
+    panel.addEventListener('focus', () => {
+      if (window.innerWidth >= 1024) activatePanel(idx);
+    });
   });
-
-  pillsEl?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-seg-pill]');
-    if (!btn) return;
-    activeSeg = (btn.dataset.segPill as SegmentId) || 'todos';
-    syncControls();
-    renderGrid();
-  });
-
-  searchInp?.addEventListener('input', () => {
-    query = searchInp.value;
-    renderGrid();
-    if (query.trim().length === 2) {
-      document.getElementById('solucoes')?.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-
-  gridEl?.addEventListener('change', (e) => {
-    const sel = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-sol-select]');
-    if (!sel) return;
-    const sid = sel.dataset.solSelect ?? '';
-    const idx = Number(sel.value || 0);
-    const sol = KLAUS_SOLUTIONS.find((s) => s.id === sid);
-    if (!sol) return;
-    selectedOpt.set(sid, idx);
-
-    const noteEl = gridEl.querySelector<HTMLElement>(`[data-sol-note="${sid}"]`);
-    if (noteEl) noteEl.textContent = sol.options[idx]?.referenceNote ?? '';
-    const waEl = gridEl.querySelector<HTMLAnchorElement>(`[data-sol-wa="${sid}"]`);
-    if (waEl) waEl.href = buildSolutionWhatsAppUrl(sol, idx);
-  });
-
-  gridEl?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-open-modal]');
-    if (btn?.dataset.openModal) {
-      onOpenModal(btn.dataset.openModal);
-    }
-  });
-
-  clearBtn?.addEventListener('click', reset);
-  emptyReset?.addEventListener('click', reset);
-
-  syncControls();
-  renderGrid();
 }
 
 /* ==========================================================================
-   FORMULÁRIOS DE ALTA CONVERSÃO -> WHATSAPP +55 48 99145-6151
+   5. PILARES DO MÉTODO, STEPPER DE 4 PASSOS, MENTORIA E FAQ
    ========================================================================== */
-function initConversionForms(): void {
-  const b2bForm = document.getElementById('b2b-quote-form') as HTMLFormElement | null;
-  b2bForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const type = (document.getElementById('b2b-type') as HTMLSelectElement).value;
-    const area = (document.getElementById('b2b-area') as HTMLSelectElement).value;
-    const height = (document.getElementById('b2b-height') as HTMLSelectElement).value;
-    const city = (document.getElementById('b2b-city') as HTMLInputElement).value.trim();
-    const company = (document.getElementById('b2b-company') as HTMLInputElement).value.trim();
-    const notes = (document.getElementById('b2b-notes') as HTMLInputElement).value.trim();
+function renderMethodPillars(): void {
+  const host = document.getElementById('method-pillars-list');
+  if (!host) return;
 
-    const lines = [
-      'Olá, equipe Klaus! Gostaria de solicitar um *Orçamento de Limpeza Segura com Drones*:',
-      `• *Responsável/Empresa:* ${company}`,
-      `• *Cidade/UF:* ${city}`,
-      `• *Tipo de Estrutura:* ${type}`,
-      `• *Área estimada:* ${area}`,
-      `• *Altura aproximada:* ${height}`,
-    ];
-    if (notes) lines.push(`• *Observações:* ${notes}`);
+  host.innerHTML = METHOD_PILLARS.map(
+    (item) => `
+      <article class="method-pillar reveal-up">
+        <div class="method-pillar__icon" aria-hidden="true">${item.iconSvg}</div>
+        <div>
+          <h3 class="method-pillar__title">${item.title}</h3>
+          <p class="method-pillar__desc">${item.description}</p>
+        </div>
+      </article>
+    `,
+  ).join('');
+}
 
-    window.open(buildWhatsAppUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
-  });
+function initBeforeAfterSlider(): void {
+  const stage = document.getElementById('ba-stage');
+  const range = document.getElementById('ba-range') as HTMLInputElement | null;
+  if (!stage || !range) return;
 
-  const menForm = document.getElementById('mentoria-form') as HTMLFormElement | null;
-  menForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = (document.getElementById('men-name') as HTMLInputElement).value.trim();
-    const city = (document.getElementById('men-city') as HTMLInputElement).value.trim();
-    const timeline = (document.getElementById('men-timeline') as HTMLSelectElement).value;
-    const profile = (document.getElementById('men-profile') as HTMLSelectElement).value;
-    const question = (document.getElementById('men-question') as HTMLInputElement).value.trim();
+  const updatePos = (): void => {
+    const val = Math.max(0, Math.min(100, Number(range.value) || 50));
+    stage.style.setProperty('--pos', `${val}%`);
+  };
 
-    const lines = [
-      'Olá, equipe Klaus! Tenho interesse em *Compra de Drone Homologado + Mentoria Regional* na minha cidade:',
-      `• *Nome:* ${name}`,
-      `• *Cidade/UF pretendida:* ${city}`,
-      `• *Perfil atual:* ${profile}`,
-      `• *Previsão de início:* ${timeline}`,
-    ];
-    if (question) lines.push(`• *Dúvida principal:* ${question}`);
+  range.addEventListener('input', updatePos);
+  updatePos();
+}
 
-    window.open(buildWhatsAppUrl(lines.join('\n')), '_blank', 'noopener,noreferrer');
+function renderProcessSteps(): void {
+  const grid = document.getElementById('process-steps-grid');
+  if (!grid) return;
+
+  grid.innerHTML = PROCESS_STEPS.map(
+    (s, idx) => `
+      <article class="step-card${idx === 0 ? ' is-active' : ''}" data-step-index="${idx}">
+        <div class="step-card__badge">${s.step}</div>
+        <h3 class="step-card__title">${s.title}</h3>
+        <p class="step-card__desc">${s.description}</p>
+      </article>
+    `,
+  ).join('');
+}
+
+function renderMentorshipPillars(): void {
+  const host = document.getElementById('mentorship-pillars-list');
+  if (!host) return;
+
+  host.innerHTML = MENTORSHIP_PILLARS.map(
+    (m) => `
+      <article class="mentor-item">
+        <span class="mentor-item__idx">${m.index}</span>
+        <div>
+          <h3 class="mentor-item__title">${m.title}</h3>
+          <p class="mentor-item__desc">${m.description}</p>
+        </div>
+      </article>
+    `,
+  ).join('');
+}
+
+function renderFaqAccordion(): void {
+  const host = document.getElementById('faq-accordion');
+  if (!host) return;
+
+  host.innerHTML = FAQ_ITEMS.map((item, idx) => {
+    const isOpen = idx === 0;
+    const panelId = `faq-panel-${idx}`;
+    const btnId = `faq-btn-${idx}`;
+    return `
+      <div class="faq-item${isOpen ? ' is-open' : ''}">
+        <button
+          type="button"
+          id="${btnId}"
+          class="faq-trigger"
+          aria-expanded="${isOpen ? 'true' : 'false'}"
+          aria-controls="${panelId}"
+        >
+          <span class="faq-trigger__q">${item.question}</span>
+          <span class="faq-trigger__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+        <div id="${panelId}" class="faq-panel" role="region" aria-labelledby="${btnId}">
+          <div class="faq-panel__inner">
+            <p class="faq-panel__answer">${item.answer}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const items = Array.from(host.querySelectorAll<HTMLElement>('.faq-item'));
+  items.forEach((item) => {
+    const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+    btn?.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('is-open');
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 }
 
-hydrateStaticSections();
-initHeroQuickFinder();
-const modal = initSolutionModal();
-initHero3DStage();
-initSolutionsCatalog((id) => modal.openModal(id));
-initConversionForms();
+/* ==========================================================================
+   6. PROGRESSÃO POR SCROLL (#POR-QUE 01..03, STEPPER 1..4, REVEAL & FAB WHATSAPP)
+   ========================================================================== */
+function initScrollChoreography(): void {
+  // 1. Reveal-up observer
+  const revealEls = document.querySelectorAll<HTMLElement>('.reveal-up');
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-inview');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-inview'));
+  }
+
+  // 2. Iluminação progressiva dos argumentos 01 / 02 / 03 (#por-que) e Stepper 1..4 (#como-funciona)
+  const whyItems = Array.from(document.querySelectorAll<HTMLElement>('#why-stagger-list .why-item'));
+  const stepperBox = document.getElementById('process-stepper');
+  const stepCards = Array.from(document.querySelectorAll<HTMLElement>('#process-steps-grid .step-card'));
+  const fab = document.getElementById('floating-wa-fab');
+  const finalCta = document.getElementById('contato');
+
+  let finalCtaInView = false;
+  if (finalCta && 'IntersectionObserver' in window) {
+    const footerObs = new IntersectionObserver(
+      (entries) => {
+        finalCtaInView = entries[0]?.isIntersecting ?? false;
+        updateScrollDrivenStates();
+      },
+      { threshold: 0.15 },
+    );
+    footerObs.observe(finalCta);
+  }
+
+  function updateScrollDrivenStates(): void {
+    const vh = window.innerHeight || 800;
+
+    // Iluminação 01..03 em #por-que
+    whyItems.forEach((item, idx) => {
+      const rect = item.getBoundingClientRect();
+      const lit = idx === 0 || rect.top < vh * 0.76;
+      item.classList.toggle('is-lit', lit);
+    });
+
+    // Stepper 1..4 em #como-funciona
+    if (stepperBox && stepCards.length > 0) {
+      const rect = stepperBox.getBoundingClientRect();
+      const raw = (vh * 0.78 - rect.top) / Math.max(280, rect.height + vh * 0.28);
+      const progress = Math.max(0.25, Math.min(1, raw));
+      stepperBox.style.setProperty('--step-progress', progress.toFixed(3));
+      const activeCount = Math.max(1, Math.min(stepCards.length, Math.ceil(progress * stepCards.length)));
+      stepCards.forEach((card, idx) => {
+        card.classList.toggle('is-active', idx < activeCount);
+      });
+    }
+
+    // FAB inteligente do WhatsApp
+    if (fab) {
+      const showFab = window.scrollY > vh * 0.55 && !finalCtaInView;
+      fab.classList.toggle('is-visible', showFab);
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollDrivenStates, { passive: true });
+  window.addEventListener('resize', updateScrollDrivenStates, { passive: true });
+  updateScrollDrivenStates();
+}
+
+/* ==========================================================================
+   BOOT
+   ========================================================================== */
+function applyAuditModeIfRequested(): void {
+  const qs = new URLSearchParams(window.location.search);
+  if (qs.get('auditFull') !== '1') return;
+
+  const hero = document.querySelector<HTMLElement>('.hero-section');
+  if (hero) {
+    const h = window.innerWidth <= 860 ? '820px' : '880px';
+    hero.style.minHeight = h;
+    hero.style.height = h;
+  }
+  if (qs.get('navScrolled') === '1') {
+    document.getElementById('site-nav')?.classList.add('is-scrolled');
+  }
+  const offsetY = Number(qs.get('auditOffsetY') || 0);
+  if (offsetY > 0) {
+    document.body.style.marginTop = `-${offsetY}px`;
+  }
+  document.querySelectorAll<HTMLElement>('.reveal-up').forEach((el) => el.classList.add('is-inview'));
+  document.querySelectorAll<HTMLElement>('.why-item').forEach((el) => el.classList.add('is-lit'));
+}
+
+function boot(): void {
+  wirePrimaryWhatsAppLinks();
+  renderServicesAccordion();
+  renderMethodPillars();
+  initBeforeAfterSlider();
+  renderProcessSteps();
+  renderMentorshipPillars();
+  renderFaqAccordion();
+  initNavigationAndHeroParallax();
+  initHero3D();
+  initScrollChoreography();
+  applyAuditModeIfRequested();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
