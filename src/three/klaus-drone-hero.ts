@@ -83,67 +83,81 @@ function createCanopyTopTexture(): THREE.CanvasTexture {
   canvas.height = h;
   const ctx = canvas.getContext('2d')!;
 
-  // Matte molded carbon-composite dark base
-  const grad = ctx.createRadialGradient(w * 0.5, h * 0.48, 60, w * 0.5, h * 0.5, w * 0.56);
-  grad.addColorStop(0, '#1B222C');
-  grad.addColorStop(0.65, '#12171E');
-  grad.addColorStop(1, '#0B0E13');
+  // Matte molded carbon-composite dark base (rich contrast so KLAUS isotype pops crisply under key light)
+  const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 50, w * 0.5, h * 0.5, w * 0.56);
+  grad.addColorStop(0, '#12171F');
+  grad.addColorStop(0.65, '#0C1016');
+  grad.addColorStop(1, '#080B0F');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 
   // Subtle aerodynamic molded panel lines
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(w * 0.24, h * 0.14);
-  ctx.lineTo(w * 0.18, h * 0.52);
-  ctx.lineTo(w * 0.28, h * 0.86);
-  ctx.moveTo(w * 0.76, h * 0.14);
-  ctx.lineTo(w * 0.82, h * 0.52);
-  ctx.lineTo(w * 0.72, h * 0.86);
+  ctx.moveTo(w * 0.22, h * 0.14);
+  ctx.lineTo(w * 0.17, h * 0.52);
+  ctx.lineTo(w * 0.26, h * 0.86);
+  ctx.moveTo(w * 0.78, h * 0.14);
+  ctx.lineTo(w * 0.83, h * 0.52);
+  ctx.lineTo(w * 0.74, h * 0.86);
   ctx.stroke();
 
-  // Safety Orange tactical accent stripe near nose (+Z maps to bottom of UV)
-  ctx.fillStyle = '#F2541B';
-  ctx.fillRect(w * 0.36, h * 0.80, w * 0.28, 12);
+  // Official KLAUS Isotype ONLY (exact vector polygons from Klaus_Simbolo_Transparente.svg, viewBox 0..512)
+  // Compensate PlaneGeometry(0.34, 0.39) aspect ratio so the isotype renders 1:1 undistorted in 3D space
+  const isotypePolygons: Array<{ fill: string; pts: Array<[number, number]> }> = [
+    {
+      fill: '#F4F6F8',
+      pts: [
+        [276.64, 108.08], [166.56, 108.08], [108.08, 166.56], [108.08, 345.44],
+        [166.56, 403.92], [311.04, 403.92], [290.40, 376.40], [178.60, 376.40],
+        [135.60, 333.40], [135.60, 178.60], [178.60, 135.60], [259.44, 135.60],
+      ],
+    },
+    {
+      fill: '#F4F6F8',
+      pts: [[170.00, 176.88], [211.28, 156.24], [211.28, 352.32], [170.00, 352.32]],
+    },
+    {
+      fill: '#F4F6F8',
+      pts: [[228.48, 249.12], [335.12, 152.80], [359.20, 176.88], [252.56, 273.20]],
+    },
+    {
+      fill: '#F4F6F8',
+      pts: [[340.28, 132.16], [360.92, 132.16], [360.92, 159.68], [340.28, 159.68]],
+    },
+    {
+      fill: '#F4F6F8',
+      pts: [[297.28, 113.24], [407.36, 113.24], [398.76, 128.72], [305.88, 128.72]],
+    },
+    {
+      fill: '#F2541B',
+      pts: [[264.60, 278.36], [278.36, 264.60], [407.36, 342.00], [388.44, 362.64]],
+    },
+    {
+      fill: '#F2541B',
+      pts: [[252.56, 290.40], [261.16, 281.80], [378.12, 371.24], [355.76, 390.16]],
+    },
+  ];
 
-  // Hexagonal water-drop aerodynamic crest (inspired by real SkyClean dome emblem)
   ctx.save();
-  ctx.translate(w * 0.5, h * 0.39);
-  ctx.strokeStyle = '#F4F6F8';
-  ctx.lineWidth = 13;
-  ctx.beginPath();
-  const rHex = 104;
-  for (let i = 0; i < 6; i++) {
-    const ang = (Math.PI / 3) * i - Math.PI / 6;
-    const px = Math.cos(ang) * rHex;
-    const py = Math.sin(ang) * rHex;
-    if (i === 0) ctx.moveTo(px, py);
-    else ctx.lineTo(px, py);
+  ctx.translate(w * 0.5, h * 0.50);
+  const symbolScale = 1.76;
+  const aspectCompY = 0.34 / 0.39;
+  ctx.scale(symbolScale, symbolScale * aspectCompY);
+  ctx.translate(-257.7, -256.0);
+
+  for (const poly of isotypePolygons) {
+    ctx.fillStyle = poly.fill;
+    ctx.beginPath();
+    poly.pts.forEach(([px, py], idx) => {
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.closePath();
+    ctx.fill();
   }
-  ctx.closePath();
-  ctx.stroke();
-
-  // Cyan pure-water 0 PPM droplet inside hexagon
-  ctx.fillStyle = '#38BDF8';
-  ctx.beginPath();
-  ctx.moveTo(0, -64);
-  ctx.bezierCurveTo(46, -12, 54, 24, 34, 52);
-  ctx.bezierCurveTo(18, 72, -18, 72, -34, 52);
-  ctx.bezierCurveTo(-54, 24, -46, -12, 0, -64);
-  ctx.fill();
   ctx.restore();
-
-  // Crisp KLAUS + SKYCLEAN typography on canopy
-  ctx.fillStyle = '#F4F6F8';
-  ctx.font = '800 94px "Schibsted Grotesk", system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('KLAUS', w * 0.5, h * 0.61);
-
-  ctx.fillStyle = '#38BDF8';
-  ctx.font = '700 34px "JetBrains Mono", monospace';
-  ctx.fillText('SKYCLEAN • NR-35', w * 0.5, h * 0.71);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -545,10 +559,10 @@ export function initKlausDroneHero(canvasEl: HTMLCanvasElement): DroneHeroContro
 
   const matCanopyTop = new THREE.MeshPhysicalMaterial({
     map: canopyTex,
-    metalness: 0.18,
-    roughness: 0.34,
-    clearcoat: 0.55,
-    clearcoatRoughness: 0.24,
+    metalness: 0.12,
+    roughness: 0.52,
+    clearcoat: 0.22,
+    clearcoatRoughness: 0.38,
   });
 
   const matCompositeMatte = new THREE.MeshStandardMaterial({
