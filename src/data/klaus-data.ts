@@ -1,5 +1,5 @@
-export const KLAUS_WHATSAPP_E164 = '5548991456151';
-export const KLAUS_WHATSAPP_DISPLAY = '+55 (48) 99145-6151';
+export const KLAUS_WHATSAPP_E164 = '5548991801803';
+export const KLAUS_WHATSAPP_DISPLAY = '+55 (48) 99180-1803';
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${KLAUS_WHATSAPP_E164}?text=${encodeURIComponent(message)}`;

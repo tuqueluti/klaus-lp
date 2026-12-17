@@ -12,7 +12,7 @@ import {
 import { initKlausDroneHero, type SprayMode } from './three/klaus-drone-hero';
 
 /* ==========================================================================
-   1. LINKS DIRETOS DO WHATSAPP (+55 48 99145-6151) COM CONTEXTO CLARO
+   1. LINKS DIRETOS DO WHATSAPP (+55 48 99180-1803) COM CONTEXTO CLARO
    ========================================================================== */
 function wirePrimaryWhatsAppLinks(): void {
   const bindings: Array<[string, string]> = [
